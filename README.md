@@ -35,9 +35,9 @@ I defined the states as:
 
 ## Branching
 
-Branching builds the state space tree of the problem.
+Branching builds the decision space tree of the problem.
 
-1. The knapsack upper bound of the current state is compared with the current incumbent, and the node is pruned if its upper bound is worse than the incumbent.
+1. The fractional knapsack upper bound of the current state is compared with the current incumbent, and the node is pruned if its upper bound is worse than the incumbent.
 2. Then the process discovers eligible tasks, which are tasks that have yet to be scheduled from the previous decisions.
 3. An eligible task is any task where all dependencies have already been scheduled.
 4. Then eligible tasks are sorted by a ratio of reward / duration.
@@ -71,6 +71,12 @@ Bounding was done using a fractional knapsack upper bound.
 2. The latest deadline in this set is considered the `max_deadline`.
 3. Then tasks with the highest ratio are added to the `potential_gain` until this new schedule reaches the `max_deadline`.
 4. Finally, the `potential_gain` is added to the current reward of the state: This is our knapsack upper bound.
+
+How does this method guarantee a safe bound? 
+ - There is not a single task that could recieve a reward after `max_deadline` so adding tasks with the highest reward to duration ratio until there is no time left will either be greater or equal to the maximum possible reward for this branch.
+
+Why use such a bound?
+ - The bound is much more feasible to calculate than the actual max_reward of a branch.
 
 ## Timeout
 
